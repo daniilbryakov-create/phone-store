@@ -4,28 +4,50 @@
     ViewData["Title"] = "Пользователи";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">Пользователи</h1>
-    <a asp-action="CreateUser" class="btn btn-primary">Создать пользователя</a>
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Пользователи</h1>
+        <p class="page-subtitle">Всего: @Model.Count</p>
+    </div>
+    <a asp-action="CreateUser" class="btn btn-primary">
+        <i class="bi bi-person-plus me-1"></i> Создать пользователя
+    </a>
 </div>
 
-<table class="table table-hover align-middle">
-    <thead>
-        <tr><th>№</th><th>ФИО</th><th>Роль</th><th>Логин</th><th></th></tr>
-    </thead>
-    <tbody>
-    @foreach (var u in Model)
-    {
-        <tr>
-            <td>@u.Id</td>
-            <td>@u.FullName</td>
-            <td>@u.Kind.ToDisplayString()</td>
-            <td>@(u.HasAccount ? u.Login : "—")</td>
-            <td class="text-end">
-                <a asp-action="EditUser" asp-route-id="@u.Id">Изменить</a> |
-                <a asp-action="DeleteUser" asp-route-id="@u.Id" class="text-danger">Удалить</a>
-            </td>
-        </tr>
-    }
-    </tbody>
-</table>
+@if (!Model.Any())
+{
+    <div class="surface-card">
+        <partial name="_EmptyState" model="@("Пользователей пока нет")" />
+    </div>
+}
+else
+{
+    <div class="surface-card overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr><th>№</th><th>ФИО</th><th>Роль</th><th>Логин</th><th></th></tr>
+                </thead>
+                <tbody>
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td class="text-muted">@u.Id</td>
+                        <td class="fw-medium">@u.FullName</td>
+                        <td><partial name="_StatusBadge" model="u.Kind" /></td>
+                        <td class="text-muted">@(u.HasAccount ? u.Login : "—")</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="EditUser" asp-route-id="@u.Id" class="btn btn-sm btn-light" title="Изменить">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a asp-action="DeleteUser" asp-route-id="@u.Id" class="btn btn-sm btn-light text-danger" title="Удалить">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

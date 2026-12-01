@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 namespace Web_App.Services;
 
-/// <summary>Проверки данных (перенесены из Check.cs консольной версии).</summary>
+/// <summary>Проверки данных.</summary>
 public static class Rules
 {
     private static readonly Regex EmailRegex = new(@"^[^@\s]+@[^@\s]+\.[^@\s]+$", RegexOptions.Compiled);

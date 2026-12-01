@@ -10,4 +10,4 @@ Entity Framework Core
 
 Microsoft SQL Server
 
-версия 1.0
+версия 1.1.0

@@ -1,59 +1,72 @@
 @model IEnumerable<Web_App.Models.Phone>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Каталог телефонов";
+    var phones = Model.ToList();
 }
 
-<h1>Index</h1>
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Каталог телефонов</h1>
+        <p class="page-subtitle">Всего моделей: @phones.Count</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i> Добавить модель
+    </a>
+</div>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.PhoneName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.CompanyName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Price)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Specification)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.StockAmount)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.PhoneName)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.CompanyName)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Price)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Specification)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.StockAmount)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
+@if (!phones.Any())
+{
+    <div class="surface-card">
+        <partial name="_EmptyState" model="@("В каталоге пока нет моделей")" />
+    </div>
 }
-    </tbody>
-</table>
+else
+{
+    <div class="surface-card overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.PhoneName)</th>
+                        <th>@Html.DisplayNameFor(model => model.CompanyName)</th>
+                        <th class="text-end">@Html.DisplayNameFor(model => model.Price)</th>
+                        <th class="text-end">@Html.DisplayNameFor(model => model.StockAmount)</th>
+                        <th class="d-none d-lg-table-cell">@Html.DisplayNameFor(model => model.Specification)</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in phones)
+                {
+                    <tr>
+                        <td class="fw-medium">@item.PhoneName</td>
+                        <td class="text-muted">@item.CompanyName</td>
+                        <td class="text-end">@item.Price.ToString("N0") ₽</td>
+                        <td class="text-end">
+                            <span class="badge rounded-pill @(item.StockAmount > 0 ? "text-bg-success" : "text-bg-secondary")">
+                                @item.StockAmount
+                            </span>
+                        </td>
+                        <td class="text-muted small d-none d-lg-table-cell">@item.Specification</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-light" title="Подробнее">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-light" title="Изменить">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-light text-danger" title="Удалить">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

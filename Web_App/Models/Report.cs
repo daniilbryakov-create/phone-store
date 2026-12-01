@@ -18,7 +18,7 @@ public class StockLine
     public int Amount { get; set; }
 }
 
-/// <summary>Отчёт менеджера за период (границы включаются). Строки хранятся в колонках JSON.</summary>
+/// <summary>Отчёт менеджера за период (границы включаются). Строки хранятся в JSON.</summary>
 public class Report
 {
     public int Id { get; set; }

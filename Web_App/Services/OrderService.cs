@@ -4,7 +4,7 @@ using Web_App.Models;
 
 namespace Web_App.Services;
 
-/// <summary>Заказы: оформление клиентом и переходы по диаграмме состояний (рисунок 3).</summary>
+/// <summary>Заказы: оформление клиентом.</summary>
 public class OrderService
 {
     private readonly ShopDbContext _db;
@@ -113,7 +113,7 @@ public class OrderService
         await _db.SaveChangesAsync();
     }
 
-    // ---------- вспомогательное ----------
+    // вспомогательное
 
     private IQueryable<Order> WithItems() =>
         _db.Orders.Include(o => o.Client).Include(o => o.Items).ThenInclude(i => i.Phone);

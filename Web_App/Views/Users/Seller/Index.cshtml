@@ -1,27 +1,58 @@
 @{
     ViewData["Title"] = "Кабинет продавца";
 }
-<h1 class="h3 mb-3">Здравствуйте, @User.Identity?.Name!</h1>
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Здравствуйте, @User.Identity?.Name!</h1>
+        <p class="page-subtitle">Продажи, заказы и клиенты</p>
+    </div>
+</div>
+
 <div class="row g-3">
-    <div class="col-md-4"><div class="card h-100"><div class="card-body">
-        <h5 class="card-title">Оформить продажу</h5>
-        <a asp-action="Sell" class="btn btn-primary">Продажа</a>
-    </div></div></div>
-    <div class="col-md-4"><div class="card h-100"><div class="card-body">
-        <h5 class="card-title">Заказы клиентов</h5>
-        <p class="card-text">Подтверждение, оплата, выдача.</p>
-        <a asp-action="Orders" class="btn btn-outline-primary">Открыть</a>
-    </div></div></div>
-    <div class="col-md-4"><div class="card h-100"><div class="card-body">
-        <h5 class="card-title">История продаж и возвраты</h5>
-        <a asp-action="Sales" class="btn btn-outline-primary">Открыть</a>
-    </div></div></div>
-    <div class="col-md-4"><div class="card h-100"><div class="card-body">
-        <h5 class="card-title">Зарегистрировать клиента</h5>
-        <a asp-action="RegisterClient" class="btn btn-outline-primary">Регистрация</a>
-    </div></div></div>
-    <div class="col-md-4"><div class="card h-100"><div class="card-body">
-        <h5 class="card-title">Каталог</h5>
-        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary">Открыть</a>
-    </div></div></div>
+    <div class="col-sm-6 col-xl-4">
+        <a asp-action="Sell" class="card tile-card text-decoration-none">
+            <div class="card-body">
+                <div class="tile-icon"><i class="bi bi-cash-coin"></i></div>
+                <h5 class="card-title mt-3 mb-1">Оформить продажу</h5>
+                <p class="text-muted small mb-0">Расчёт с клиентом и печать чека</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <a asp-action="Orders" class="card tile-card text-decoration-none">
+            <div class="card-body">
+                <div class="tile-icon"><i class="bi bi-clipboard-check"></i></div>
+                <h5 class="card-title mt-3 mb-1">Заказы клиентов</h5>
+                <p class="text-muted small mb-0">Подтверждение, оплата и выдача</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <a asp-action="Sales" class="card tile-card text-decoration-none">
+            <div class="card-body">
+                <div class="tile-icon"><i class="bi bi-clock-history"></i></div>
+                <h5 class="card-title mt-3 mb-1">История продаж и возвраты</h5>
+                <p class="text-muted small mb-0">Чеки и оформление возвратов</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <a asp-action="RegisterClient" class="card tile-card text-decoration-none">
+            <div class="card-body">
+                <div class="tile-icon"><i class="bi bi-person-plus"></i></div>
+                <h5 class="card-title mt-3 mb-1">Зарегистрировать клиента</h5>
+                <p class="text-muted small mb-0">Новый покупатель в базе</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <a asp-controller="Home" asp-action="Index" class="card tile-card text-decoration-none">
+            <div class="card-body">
+                <div class="tile-icon"><i class="bi bi-shop"></i></div>
+                <h5 class="card-title mt-3 mb-1">Каталог</h5>
+                <p class="text-muted small mb-0">Телефоны, цены и наличие</p>
+            </div>
+        </a>
+    </div>
 </div>

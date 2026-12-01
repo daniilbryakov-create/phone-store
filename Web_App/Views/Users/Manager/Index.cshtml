@@ -1,34 +1,67 @@
 @{
     ViewData["Title"] = "Кабинет менеджера";
 }
-<h1 class="h3 mb-3">Здравствуйте, @User.Identity?.Name!</h1>
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Здравствуйте, @User.Identity?.Name!</h1>
+        <p class="page-subtitle">Склад, поставки и отчётность</p>
+    </div>
+</div>
+
 <div class="row g-3">
-    <div class="col-md-4"><div class="card h-100"><div class="card-body">
-        <h5 class="card-title">Остатки на складе</h5>
-        <a asp-action="Stock" class="btn btn-outline-primary">Смотреть</a>
-    </div></div></div>
-    <div class="col-md-4"><div class="card h-100"><div class="card-body">
-        <h5 class="card-title">Оформить поставку</h5>
-        <p class="card-text">Заказ телефонов у поставщика.</p>
-        <a asp-action="NewSupply" class="btn btn-primary">Оформить</a>
-    </div></div></div>
-    <div class="col-md-4"><div class="card h-100"><div class="card-body">
-        <h5 class="card-title">Управление поставками</h5>
-        <p class="card-text">Принять на склад или отменить.</p>
-        <a asp-action="Supplies" class="btn btn-outline-primary">Открыть</a>
-    </div></div></div>
-    <div class="col-md-4"><div class="card h-100"><div class="card-body">
-        <h5 class="card-title">Отчёты</h5>
-        <p class="card-text">Продажи, поставки, остатки за период.</p>
-        <a asp-action="Reports" class="btn btn-outline-primary">Открыть</a>
-    </div></div></div>
-    <div class="col-md-4"><div class="card h-100"><div class="card-body">
-        <h5 class="card-title">Поставщики</h5>
-        <a asp-controller="Suppliers" asp-action="Index" class="btn btn-outline-primary">Открыть</a>
-    </div></div></div>
-    <div class="col-md-4"><div class="card h-100"><div class="card-body">
-        <h5 class="card-title">Новая модель в каталог</h5>
-        <p class="card-text">Если телефона ещё нет в каталоге.</p>
-        <a asp-controller="Phones" asp-action="Create" class="btn btn-outline-primary">Добавить</a>
-    </div></div></div>
+    <div class="col-sm-6 col-xl-4">
+        <a asp-action="Stock" class="card tile-card text-decoration-none">
+            <div class="card-body">
+                <div class="tile-icon"><i class="bi bi-box-seam"></i></div>
+                <h5 class="card-title mt-3 mb-1">Остатки на складе</h5>
+                <p class="text-muted small mb-0">Количество и цены моделей</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <a asp-action="NewSupply" class="card tile-card text-decoration-none">
+            <div class="card-body">
+                <div class="tile-icon"><i class="bi bi-truck"></i></div>
+                <h5 class="card-title mt-3 mb-1">Оформить поставку</h5>
+                <p class="text-muted small mb-0">Заказ телефонов у поставщика</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <a asp-action="Supplies" class="card tile-card text-decoration-none">
+            <div class="card-body">
+                <div class="tile-icon"><i class="bi bi-list-check"></i></div>
+                <h5 class="card-title mt-3 mb-1">Управление поставками</h5>
+                <p class="text-muted small mb-0">Принять на склад или отменить</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <a asp-action="Reports" class="card tile-card text-decoration-none">
+            <div class="card-body">
+                <div class="tile-icon"><i class="bi bi-graph-up"></i></div>
+                <h5 class="card-title mt-3 mb-1">Отчёты</h5>
+                <p class="text-muted small mb-0">Продажи, поставки и остатки за период</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <a asp-controller="Suppliers" asp-action="Index" class="card tile-card text-decoration-none">
+            <div class="card-body">
+                <div class="tile-icon"><i class="bi bi-building"></i></div>
+                <h5 class="card-title mt-3 mb-1">Поставщики</h5>
+                <p class="text-muted small mb-0">Справочник организаций</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <a asp-controller="Phones" asp-action="Create" class="card tile-card text-decoration-none">
+            <div class="card-body">
+                <div class="tile-icon"><i class="bi bi-plus-square"></i></div>
+                <h5 class="card-title mt-3 mb-1">Новая модель в каталог</h5>
+                <p class="text-muted small mb-0">Если телефона ещё нет в каталоге</p>
+            </div>
+        </a>
+    </div>
 </div>

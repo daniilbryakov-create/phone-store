@@ -1,0 +1,31 @@
+@using Web_App.Models
+@model object
+@{
+    var (text, css) = Model switch
+    {
+        OrderStatus s => (s.ToDisplayString(), s switch
+        {
+            OrderStatus.Completed => "text-bg-success",
+            OrderStatus.Cancelled => "text-bg-secondary",
+            OrderStatus.AwaitingConfirmation or OrderStatus.AwaitingPayment => "text-bg-warning",
+            OrderStatus.ReadyForPickup => "text-bg-info",
+            _ => "text-bg-primary"
+        }),
+        SupplyStatus s => (s.ToDisplayString(), s switch
+        {
+            SupplyStatus.Received => "text-bg-success",
+            SupplyStatus.Cancelled => "text-bg-secondary",
+            _ => "text-bg-warning"
+        }),
+        UserRole r => (r.ToDisplayString(), r switch
+        {
+            UserRole.Admin => "text-bg-danger",
+            UserRole.Manager => "text-bg-primary",
+            UserRole.Seller => "text-bg-info",
+            _ => "text-bg-secondary"
+        }),
+        ReportType t => (t.ToDisplayString(), "text-bg-light border"),
+        _ => (Model?.ToString() ?? string.Empty, "text-bg-secondary")
+    };
+}
+<span class="badge rounded-pill @css">@text</span>

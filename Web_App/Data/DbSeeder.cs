@@ -4,7 +4,7 @@ using Web_App.Services;
 
 namespace Web_App.Data;
 
-/// <summary>Демо-данные при первом запуске (те же, что в консольной версии).</summary>
+/// <summary>Демо-данные при первом запуске.</summary>
 public static class DbSeeder
 {
     public static void Seed(ShopDbContext db)

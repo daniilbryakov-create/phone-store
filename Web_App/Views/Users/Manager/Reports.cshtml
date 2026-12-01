@@ -4,33 +4,48 @@
     ViewData["Title"] = "Отчёты";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">Отчёты</h1>
-    <a asp-action="NewReport" class="btn btn-primary">Сформировать отчёт</a>
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Отчёты</h1>
+        <p class="page-subtitle">Всего: @Model.Count</p>
+    </div>
+    <a asp-action="NewReport" class="btn btn-primary">
+        <i class="bi bi-file-earmark-plus me-1"></i> Сформировать отчёт
+    </a>
 </div>
 
 @if (!Model.Any())
 {
-    <p class="text-muted">Отчётов пока нет.</p>
+    <div class="surface-card">
+        <partial name="_EmptyState" model="@("Отчётов пока нет")" />
+    </div>
 }
 else
 {
-    <table class="table table-hover align-middle">
-        <thead>
-            <tr><th>№</th><th>Тип</th><th>Период</th><th>Сформирован</th><th>Менеджер</th><th></th></tr>
-        </thead>
-        <tbody>
-        @foreach (var r in Model)
-        {
-            <tr>
-                <td>@r.Id</td>
-                <td>@r.Type.ToDisplayString()</td>
-                <td>@r.DateFrom.ToString("dd.MM.yyyy") — @r.DateTo.ToString("dd.MM.yyyy")</td>
-                <td>@r.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
-                <td>@r.Manager.FullName</td>
-                <td class="text-end"><a asp-action="ReportDetails" asp-route-id="@r.Id">Открыть</a></td>
-            </tr>
-        }
-        </tbody>
-    </table>
+    <div class="surface-card overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr><th>№</th><th>Тип</th><th>Период</th><th>Сформирован</th><th>Менеджер</th><th></th></tr>
+                </thead>
+                <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td class="text-muted">@r.Id</td>
+                        <td><partial name="_StatusBadge" model="r.Type" /></td>
+                        <td>@r.DateFrom.ToString("dd.MM.yyyy") — @r.DateTo.ToString("dd.MM.yyyy")</td>
+                        <td class="text-muted">@r.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@r.Manager.FullName</td>
+                        <td class="text-end">
+                            <a asp-action="ReportDetails" asp-route-id="@r.Id" class="btn btn-sm btn-light">
+                                <i class="bi bi-box-arrow-up-right me-1"></i> Открыть
+                            </a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
 }

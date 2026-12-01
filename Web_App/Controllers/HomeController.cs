@@ -1,11 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Web_App.Data;
+using Web_App.Models;
 using Web_App.Models.ViewModels;
 
 namespace Web_App.Controllers;
 
-// Если в вашем HomeController были Privacy/Error — оставьте их, замените только Index и добавьте Details.
 public class HomeController : Controller
 {
     private readonly ShopDbContext _db;
@@ -41,4 +41,26 @@ public class HomeController : Controller
         if (phone == null) return NotFound();
         return View(phone);
     }
+
+    /// <summary>Переход на главную страницу текущей роли.</summary>
+    public IActionResult Dashboard()
+    {
+        if (User.Identity?.IsAuthenticated != true)
+            return RedirectToAction(nameof(Index));
+
+        if (User.IsInRole("Client")) return RedirectToAction("Index", "Client");
+        if (User.IsInRole("Seller")) return RedirectToAction("Index", "Seller");
+        if (User.IsInRole("Manager")) return RedirectToAction("Index", "Manager");
+        if (User.IsInRole("Admin")) return RedirectToAction("Index", "Admin");
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    public IActionResult Privacy() => View();
+
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Error() => View(new ErrorViewModel
+    {
+        RequestId = System.Diagnostics.Activity.Current?.Id ?? HttpContext.TraceIdentifier
+    });
 }

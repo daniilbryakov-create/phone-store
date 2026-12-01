@@ -1,27 +1,40 @@
 @{
     ViewData["Title"] = "Кабинет покупателя";
 }
-<h1 class="h3 mb-3">Здравствуйте, @User.Identity?.Name!</h1>
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Здравствуйте, @User.Identity?.Name!</h1>
+        <p class="page-subtitle">Каталог, заказы и статусы доставки</p>
+    </div>
+</div>
+
 <div class="row g-3">
-    <div class="col-md-4">
-        <div class="card h-100"><div class="card-body">
-            <h5 class="card-title">Каталог</h5>
-            <p class="card-text">Поиск телефонов и характеристики.</p>
-            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary">Открыть</a>
-        </div></div>
+    <div class="col-sm-6 col-xl-4">
+        <a asp-controller="Home" asp-action="Index" class="card tile-card text-decoration-none">
+            <div class="card-body">
+                <div class="tile-icon"><i class="bi bi-shop"></i></div>
+                <h5 class="card-title mt-3 mb-1">Каталог</h5>
+                <p class="text-muted small mb-0">Поиск телефонов и характеристики</p>
+            </div>
+        </a>
     </div>
-    <div class="col-md-4">
-        <div class="card h-100"><div class="card-body">
-            <h5 class="card-title">Оформить заказ</h5>
-            <p class="card-text">Выберите телефоны и количество.</p>
-            <a asp-action="NewOrder" class="btn btn-primary">Заказать</a>
-        </div></div>
+    <div class="col-sm-6 col-xl-4">
+        <a asp-action="NewOrder" class="card tile-card text-decoration-none">
+            <div class="card-body">
+                <div class="tile-icon"><i class="bi bi-cart-plus"></i></div>
+                <h5 class="card-title mt-3 mb-1">Оформить заказ</h5>
+                <p class="text-muted small mb-0">Выберите телефоны и количество</p>
+            </div>
+        </a>
     </div>
-    <div class="col-md-4">
-        <div class="card h-100"><div class="card-body">
-            <h5 class="card-title">Мои заказы</h5>
-            <p class="card-text">Статусы заказов, отмена.</p>
-            <a asp-action="MyOrders" class="btn btn-outline-primary">Смотреть</a>
-        </div></div>
+    <div class="col-sm-6 col-xl-4">
+        <a asp-action="MyOrders" class="card tile-card text-decoration-none">
+            <div class="card-body">
+                <div class="tile-icon"><i class="bi bi-bag-check"></i></div>
+                <h5 class="card-title mt-3 mb-1">Мои заказы</h5>
+                <p class="text-muted small mb-0">Статусы заказов и отмена</p>
+            </div>
+        </a>
     </div>
 </div>

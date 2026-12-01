@@ -22,7 +22,7 @@ public class Order
 
     public List<OrderItem> Items { get; set; } = new();
 
-    /// <summary>Состояния, через которые прошёл заказ (диаграмма состояний).</summary>
+    /// <summary>Состояния, через которые прошёл заказ.</summary>
     public List<OrderStatusChange> StatusHistory { get; set; } = new();
 
     public int CalcSum() => Items.Sum(i => i.Amount * i.PricePerItem);

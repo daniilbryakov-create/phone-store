@@ -22,7 +22,7 @@ public class SellerController : Controller
 
     public IActionResult Index() => View();
 
-    // ---- продажа ----
+    // продажа 
 
     [HttpGet]
     public async Task<IActionResult> Sell() =>
@@ -54,7 +54,7 @@ public class SellerController : Controller
         return View(sale);
     }
 
-    // ---- регистрация клиента ----
+    // регистрация клиента 
 
     [HttpGet]
     public IActionResult RegisterClient() => View(new RegisterClientViewModel());
@@ -76,7 +76,7 @@ public class SellerController : Controller
         }
     }
 
-    // ---- история продаж и возвраты ----
+    // история продаж и возвраты 
 
     public async Task<IActionResult> Sales() => View(await _sales.HistoryAsync());
 
@@ -119,7 +119,7 @@ public class SellerController : Controller
         return model;
     }
 
-    // ---- заказы клиентов ----
+    // заказы клиентов 
 
     public async Task<IActionResult> Orders() =>
         View(new OrdersListViewModel { Orders = await _orders.GetAllAsync(), SellerMode = true });

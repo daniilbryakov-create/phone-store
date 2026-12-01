@@ -20,7 +20,7 @@ public class ClientController : Controller
 
     public IActionResult Index() => View();
 
-    // ---- оформление заказа ----
+    // оформление заказа
 
     [HttpGet]
     public async Task<IActionResult> NewOrder() =>
@@ -45,7 +45,7 @@ public class ClientController : Controller
         return View(model);
     }
 
-    // ---- мои заказы ----
+    // мои заказы 
 
     public async Task<IActionResult> MyOrders() =>
         View(new OrdersListViewModel { Orders = await _orders.GetForClientAsync(User.GetUserId()), SellerMode = false });

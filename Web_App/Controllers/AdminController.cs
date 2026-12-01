@@ -19,7 +19,7 @@ public class AdminController : Controller
 
     public async Task<IActionResult> Users() => View(await _users.ListAsync());
 
-    // ---- создание ----
+    // создание 
 
     [HttpGet]
     public IActionResult CreateUser() => View(new UserCreateViewModel());
@@ -46,7 +46,7 @@ public class AdminController : Controller
         return View(model);
     }
 
-    // ---- изменение ----
+    // изменение
 
     [HttpGet]
     public async Task<IActionResult> EditUser(int id)
@@ -86,7 +86,7 @@ public class AdminController : Controller
         return View(model);
     }
 
-    // ---- удаление ----
+    // удаление
 
     [HttpGet]
     public async Task<IActionResult> DeleteUser(int id)

@@ -4,40 +4,57 @@
     ViewData["Title"] = "История продаж";
 }
 
-<h1 class="h3 mb-3">История продаж</h1>
+<div class="page-header">
+    <div>
+        <h1 class="page-title">История продаж</h1>
+        <p class="page-subtitle">Всего продаж: @Model.Count</p>
+    </div>
+</div>
 
 @if (!Model.Any())
 {
-    <p class="text-muted">Продаж пока нет.</p>
+    <div class="surface-card">
+        <partial name="_EmptyState" model="@("Продаж пока нет")" />
+    </div>
 }
 
 @foreach (var s in Model)
 {
     <div class="card mb-3">
-        <div class="card-header d-flex justify-content-between">
-            <span><strong>Продажа № @s.Id</strong> от @s.Date.ToString("dd.MM.yyyy HH:mm") · @s.Client.FullName · @s.Seller.FullName</span>
+        <div class="card-header d-flex justify-content-between align-items-center gap-2">
             <span>
-                @s.FinalPrice.ToString("N0") ₽
-                <a asp-action="Receipt" asp-route-id="@s.Id" class="ms-2">чек</a>
+                <i class="bi bi-bag-check me-1 text-muted"></i>
+                <strong>Продажа № @s.Id</strong>
+                <span class="text-muted small ms-2">@s.Date.ToString("dd.MM.yyyy HH:mm") · @s.Client.FullName · @s.Seller.FullName</span>
+            </span>
+            <span class="d-flex align-items-center gap-3">
+                <strong>@s.FinalPrice.ToString("N0") ₽</strong>
+                <a asp-action="Receipt" asp-route-id="@s.Id" class="btn btn-sm btn-light">
+                    <i class="bi bi-receipt me-1"></i> Чек
+                </a>
             </span>
         </div>
-        <table class="table table-sm mb-0">
-            <tbody>
-            @foreach (var i in s.Items)
-            {
-                <tr>
-                    <td>@i.Phone</td>
-                    <td class="text-end">@i.Amount шт. × @i.PricePerItem.ToString("N0") ₽</td>
-                    <td class="text-end">возвращено: @i.ReturnedAmount</td>
-                    <td class="text-end">
-                        @if (i.ReturnableAmount > 0)
-                        {
-                            <a asp-action="ReturnItem" asp-route-saleItemId="@i.Id">Вернуть</a>
-                        }
-                    </td>
-                </tr>
-            }
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+                <tbody>
+                @foreach (var i in s.Items)
+                {
+                    <tr>
+                        <td>@i.Phone</td>
+                        <td class="text-end text-nowrap">@i.Amount шт. × @i.PricePerItem.ToString("N0") ₽</td>
+                        <td class="text-end text-muted">возвращено: @i.ReturnedAmount</td>
+                        <td class="text-end">
+                            @if (i.ReturnableAmount > 0)
+                            {
+                                <a asp-action="ReturnItem" asp-route-saleItemId="@i.Id" class="btn btn-sm btn-light">
+                                    <i class="bi bi-arrow-return-left me-1"></i> Вернуть
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
     </div>
 }

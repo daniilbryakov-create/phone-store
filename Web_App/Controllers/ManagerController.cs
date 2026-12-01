@@ -24,12 +24,12 @@ public class ManagerController : Controller
 
     public IActionResult Index() => View();
 
-    // ---- остатки (view_stock) ----
+    // остатки (view_stock) 
 
     public async Task<IActionResult> Stock() =>
         View(await _db.Phones.OrderBy(p => p.CompanyName).ThenBy(p => p.PhoneName).ToListAsync());
 
-    // ---- оформление поставки (order_phones) ----
+    // оформление поставки (order_phones) 
 
     [HttpGet]
     public async Task<IActionResult> NewSupply() => View(await BuildSupplyFormAsync(null));
@@ -54,7 +54,7 @@ public class ManagerController : Controller
         return View(await BuildSupplyFormAsync(model));
     }
 
-    // ---- управление поставками (manage_supply) ----
+    // управление поставками (manage_supply)
 
     public async Task<IActionResult> Supplies() => View(await _supplies.ListAsync());
 
@@ -85,7 +85,7 @@ public class ManagerController : Controller
         return RedirectToAction(nameof(Supplies));
     }
 
-    // ---- отчёты (create_report) ----
+    // отчёты (create_report) 
 
     public async Task<IActionResult> Reports() => View(await _reports.ListAsync());
 
@@ -114,7 +114,7 @@ public class ManagerController : Controller
         return View(report);
     }
 
-    // ---- вспомогательное ----
+    // вспомогательное 
 
     private async Task<SupplyCreateViewModel> BuildSupplyFormAsync(SupplyCreateViewModel? posted)
     {
